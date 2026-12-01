@@ -15,7 +15,7 @@ import {
   Zap,
 } from "lucide-react";
 import { Brand } from "@/components/customer/brand";
-import { HeroSection } from "@/components/customer/home/hero-section";
+import { BannerCarousel } from "@/components/customer/home/banner-carousel";
 import { OrderCard } from "@/components/customer/order-card";
 import { SectionHeading } from "@/components/customer/headers";
 import {
@@ -108,7 +108,7 @@ export function HomeView() {
       </header>
 
       <div className="mt-2 px-4">
-        <HeroSection order={active} />
+        <BannerCarousel />
       </div>
 
       <div className="mt-2.5 flex gap-2 px-4">

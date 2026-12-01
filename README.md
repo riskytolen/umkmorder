@@ -3,7 +3,7 @@
 Aplikasi web mobile-first untuk customer UMKM **Same Day Delivery** JAMS Logistics.
 Dibangun dari enam layar referensi desain (Beranda, Detail Barang, Alamat, Ringkasan
 Tarif, Status Pesanan, Riwayat) dengan **Next.js + TypeScript + Tailwind CSS +
-shadcn/ui** dan scene **3D interaktif** di Beranda.
+shadcn/ui** dan **carousel banner** di Beranda.
 
 Aplikasi ini adalah **web biasa yang dioptimalkan untuk layar mobile**, bukan PWA:
 tidak ada manifest, service worker, offline cache, atau prompt instalasi.
@@ -32,7 +32,7 @@ npx tsc --noEmit # TypeScript
 | Bahasa     | TypeScript                                     |
 | Styling    | Tailwind CSS v4                                |
 | Komponen   | shadcn/ui (Base UI primitives)                 |
-| 3D         | Three.js + @react-three/fiber + @react-three/drei |
+| Banner     | Carousel WebP otomatis + next/image            |
 | Ikon       | Lucide React                                   |
 | Notifikasi | Sonner                                         |
 | Font       | Plus Jakarta Sans (next/font)                  |
@@ -41,7 +41,7 @@ npx tsc --noEmit # TypeScript
 
 | Route                    | Isi                                                                 |
 | ------------------------ | ------------------------------------------------------------------- |
-| `/`                      | Beranda: sapaan, hero 3D, layanan, cutoff, pesanan terakhir, promo  |
+| `/`                      | Beranda: sapaan, banner carousel, layanan, cutoff, pesanan terakhir, promo |
 | `/pesan/barang`          | Wizard langkah 1: jenis barang, deskripsi, berat, kemasan, catatan   |
 | `/pesan/alamat`          | Langkah 2: alamat jemput/antar, peta & jarak, jadwal pickup          |
 | `/pesan/tarif`           | Langkah 3: rincian tarif, minimum charge, promo, total               |
@@ -78,27 +78,16 @@ Aturan tarif mengikuti **Spesifikasi Aplikasi SDD UMKM (Draft Diskusi)**:
 Konstanta tarif berada di `src/lib/customer/tariff.ts`, sedangkan logika cutoff
 berada di `src/lib/customer/cutoff.ts`.
 
-## Scene 3D
+## Banner Beranda
 
-Hero Beranda menampilkan **peta rute 3D isometrik** (floating city island) yang
-dibangun dari primitif Three.js, tanpa file model eksternal:
+Hero Beranda berupa carousel enam banner WebP di `public/banner`:
 
-- `src/components/customer/home/city-map-scene.tsx` — canvas orthographic, kota
-  isometrik (jalan 3×3, gedung berjendela, rumah, taman, pohon), tiga pin animasi
-  (UMKM Frozen → Cold storage → Pelanggan) dengan label yang diproyeksikan dari
-  posisi 3D, rute biru dengan partikel mengalir, serta truk pendingin yang bergerak
-  mengikuti rute dan bayangan gedung.
-- `src/components/customer/home/map-visual.tsx` — dynamic import `ssr: false`.
-- `src/components/customer/home/map-fallback.tsx` — ilustrasi SVG statis saat chunk
-  dimuat atau WebGL tidak tersedia.
-- `src/components/customer/route-map.tsx` — peta ringkas di langkah alamat dengan
-  rute putus-putus dan pin berdenyut (animasi CSS).
-
-Optimasi yang dipakai: DPR maksimal 1.5, bayangan directional 1024 px, kamera
-orthographic yang menyesuaikan aspek panel, render hanya di client,
-`prefers-reduced-motion` dihormati (truk, partikel, dan denyut pin berhenti), serta
-`touch-action: pan-y` agar swipe vertikal tetap menggulir halaman. Seluruh alur
-pemesanan tetap HTML biasa sehingga tidak bergantung pada 3D.
+- Berpindah otomatis setiap 4,5 detik dan kembali ke banner pertama.
+- Dot indicator, tombol sebelumnya/berikutnya, dan swipe kiri/kanan.
+- Auto-play berhenti saat hover, fokus, sentuhan, atau `prefers-reduced-motion`.
+- Gambar dioptimalkan 1200×600 WebP (sekitar 150 KB per banner) dan dirender
+  dengan `next/image` agar responsif.
+- Komponen: `src/components/customer/home/banner-carousel.tsx`.
 
 ## Struktur
 
@@ -111,7 +100,7 @@ src/
 │  └─ layout.tsx         # font, metadata, OrderProvider, Toaster
 ├─ components/
 │  ├─ customer/          # komponen domain + halaman
-│  │  ├─ home/           # hero peta 3D, scene, fallback
+│  │  ├─ home/           # beranda + carousel banner
 │  │  ├─ wizard/         # 4 langkah pemesanan
 │  │  └─ ...             # header, nav, kartu order, timeline, dll.
 │  └─ ui/                # komponen shadcn/ui
