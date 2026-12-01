@@ -1,26 +1,254 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-brand: #12b891;
+  --color-brand-deep: #0b7f63;
+  --color-brand-dark: #0a7359;
+  --color-brand-soft: #e7f7f2;
+  --color-brand-mist: #f1fbf7;
+  --color-ink: #12211f;
+  --color-ink-soft: #445551;
+  --color-ink-muted: #5c6b67;
+  --color-canvas: #f4f8f7;
+  --color-line: #e8eeec;
+  --color-line-strong: #dbe5e1;
+  --color-info: #3983f9;
+  --color-info-soft: #eaf2ff;
+  --color-warn: #e8a020;
+  --color-warn-soft: #fff6e5;
+  --color-danger: #d1544a;
+  --color-danger-soft: #fdecea;
+  --radius-card: 18px;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: light;
+  --background: #f4f8f7;
+  --foreground: #12211f;
+  --card: #ffffff;
+  --card-foreground: #12211f;
+  --popover: #ffffff;
+  --popover-foreground: #12211f;
+  --primary: #0f9d7a;
+  --primary-foreground: #ffffff;
+  --secondary: #eef7f3;
+  --secondary-foreground: #12211f;
+  --muted: #f1f5f4;
+  --muted-foreground: #7d8b88;
+  --accent: #e7f7f2;
+  --accent-foreground: #0b7f63;
+  --destructive: #d1544a;
+  --border: #e8eeec;
+  --input: #dfe8e4;
+  --ring: #12b891;
+  --chart-1: #12b891;
+  --chart-2: #3983f9;
+  --chart-3: #f5a524;
+  --chart-4: #9360ee;
+  --chart-5: #53c7ac;
+  --radius: 14px;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #12211f;
+  --sidebar-primary: #12b891;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e7f7f2;
+  --sidebar-accent-foreground: #12211f;
+  --sidebar-border: #e8eeec;
+  --sidebar-ring: #12b891;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #f4f8f7;
+    color: #12211f;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior-y: none;
+  }
+  button {
+    cursor: pointer;
+  }
+  ::selection {
+    background: #bff0e2;
+    color: #0b3f33;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+}
+
+@layer components {
+  .app-frame {
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+    min-height: 100dvh;
+    background: #f4f8f7;
+    position: relative;
+  }
+
+  .panel {
+    background: #ffffff;
+    border-radius: 18px;
+  }
+
+  .field-label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #445551;
+  }
+
+  .brand-gradient {
+    background-image: linear-gradient(135deg, #12b891 0%, #0f9d7a 55%, #0b8a6b 100%);
+  }
+
+  .cta-shadow {
+    box-shadow: 0 10px 24px -10px rgba(15, 157, 122, 0.65);
+  }
+
+  .card-shadow {
+    box-shadow: 0 12px 30px -24px rgba(18, 33, 31, 0.35);
+  }
+
+  .scene-enter {
+    animation: scene-fade 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+}
+
+@keyframes scene-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes route-dash {
+  to {
+    stroke-dashoffset: -68;
+  }
+}
+
+.route-dash {
+  stroke-dasharray: 9 8;
+  animation: route-dash 1.7s linear infinite;
+}
+
+@keyframes pin-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.4;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.pin-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pin-pulse 2.1s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-enter {
+    animation: none;
+  }
+  .route-dash {
+    animation: none;
+    stroke-dasharray: 9 8;
+  }
+  .pin-pulse {
+    animation: none;
+    opacity: 0.18;
+  }
+}
+
+@media (min-width: 560px) {
+  body {
+    background:
+      radial-gradient(circle at 15% 10%, #e2f5ee 0%, transparent 45%),
+      radial-gradient(circle at 85% 0%, #eef7fb 0%, transparent 40%), #eef4f2;
+  }
+  .app-frame {
+    box-shadow: 0 30px 80px -40px rgba(11, 61, 50, 0.35);
+  }
 }
