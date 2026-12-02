@@ -12,7 +12,6 @@ import {
   Route,
   Snowflake,
   Thermometer,
-  Truck,
   UserRound,
 } from "lucide-react";
 import { SectionHeading } from "@/components/customer/headers";
@@ -41,8 +40,7 @@ type Shortcut = {
   tile: string;
   service?: ServiceType;
   href?: string;
-  action?: "tariff";
-  badge?: boolean;
+  action?: "tariff" | "schedule";
 };
 
 const tariffRows = [
@@ -53,13 +51,12 @@ const tariffRows = [
 ];
 
 export function ShortcutMenuGrid({
-  activeOrderId,
   onStartOrder,
 }: {
-  activeOrderId?: string;
   onStartOrder: (service: ServiceType | null) => void;
 }) {
   const [tariffOpen, setTariffOpen] = useState(false);
+  const [scheduleOpen, setScheduleOpen] = useState(false);
 
   const shortcuts: Shortcut[] = [
     {
@@ -77,12 +74,11 @@ export function ShortcutMenuGrid({
       service: "Chilled",
     },
     {
-      key: "track",
-      label: "Lacak",
-      icon: Truck,
+      key: "schedule",
+      label: "Jadwal",
+      icon: CalendarClock,
       tile: "bg-[#edf3ff] text-[#3f6fcf]",
-      href: activeOrderId ? `/pesanan/${activeOrderId}` : "/riwayat",
-      badge: Boolean(activeOrderId),
+      action: "schedule",
     },
     {
       key: "history",
@@ -141,12 +137,6 @@ export function ShortcutMenuGrid({
                     )}
                   >
                     <Icon className="size-[18px]" strokeWidth={1.9} />
-                    {item.badge ? (
-                      <span
-                        aria-hidden="true"
-                        className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full border-2 border-white bg-[#ef8f5b]"
-                      />
-                    ) : null}
                   </span>
                   <span className="text-center text-[9.5px] leading-[1.16] font-semibold text-ink-soft">
                     {item.label}
@@ -173,7 +163,9 @@ export function ShortcutMenuGrid({
                   onClick={() =>
                     item.action === "tariff"
                       ? setTariffOpen(true)
-                      : onStartOrder(item.service ?? null)
+                      : item.action === "schedule"
+                        ? setScheduleOpen(true)
+                        : onStartOrder(item.service ?? null)
                   }
                   className={shortcutClassName}
                 >
@@ -264,6 +256,68 @@ export function ShortcutMenuGrid({
               type="button"
               onClick={() => setTariffOpen(false)}
               className="brand-gradient h-10 w-full rounded-[11px] text-[11px] font-bold text-white transition-transform active:scale-[0.99]"
+            >
+              Mengerti
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={scheduleOpen} onOpenChange={setScheduleOpen}>
+        <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-[420px]">
+          <DialogHeader className="border-b border-line px-4 py-4">
+            <div className="mb-1 grid size-10 place-items-center rounded-[12px] bg-brand-soft text-brand-deep">
+              <CalendarClock className="size-[18px]" strokeWidth={1.9} />
+            </div>
+            <DialogTitle className="text-[15px] font-bold">Jadwal Pickup</DialogTitle>
+            <DialogDescription className="text-[10.5px] leading-relaxed text-ink-muted">
+              Ketentuan pengambilan untuk layanan same-day delivery.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="p-4">
+            <div className="brand-gradient relative overflow-hidden rounded-[14px] p-4 text-white">
+              <div className="pointer-events-none absolute -top-7 -right-6 size-24 rounded-full bg-white/10" />
+              <span className="text-[8.5px] font-semibold tracking-[1px] text-white/75 uppercase">
+                Cutoff hari ini
+              </span>
+              <b className="mt-1 block text-[24px] leading-none font-extrabold tracking-[-0.7px]">
+                {CUTOFF_LABEL}
+              </b>
+              <p className="mt-2 text-[10px] leading-relaxed text-white/85">
+                Pesanan sebelum cutoff dapat dijadwalkan untuk pengambilan hari ini.
+              </p>
+            </div>
+
+            <div className="mt-3 space-y-2">
+              <div className="flex items-start gap-2.5 rounded-[12px] border border-line/80 p-3">
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-success-soft text-success-dark">
+                  <Clock3 className="size-3.5" />
+                </span>
+                <div>
+                  <b className="block text-[10.5px] font-bold">Sebelum cutoff</b>
+                  <p className="mt-0.5 text-[9.5px] leading-relaxed text-ink-muted">
+                    Pickup dan pengiriman diproses pada hari yang sama.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5 rounded-[12px] border border-line/80 p-3">
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-warn-soft text-[#c28a1c]">
+                  <CalendarClock className="size-3.5" />
+                </span>
+                <div>
+                  <b className="block text-[10.5px] font-bold">Setelah cutoff</b>
+                  <p className="mt-0.5 text-[9.5px] leading-relaxed text-ink-muted">
+                    Pickup dijadwalkan pada hari berikutnya sesuai ketersediaan kurir.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setScheduleOpen(false)}
+              className="brand-gradient mt-4 h-10 w-full rounded-[11px] text-[11px] font-bold text-white transition-transform active:scale-[0.99]"
             >
               Mengerti
             </button>

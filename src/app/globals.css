@@ -210,6 +210,20 @@
   }
 }
 
+@keyframes live-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(23, 105, 232, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(23, 105, 232, 0);
+  }
+}
+
+.live-dot {
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+
 .pin-pulse {
   transform-box: fill-box;
   transform-origin: center;
@@ -224,6 +238,9 @@
   .pin-pulse {
     animation: none;
     opacity: 0.18;
+  }
+  .live-dot {
+    animation: none;
   }
 }
 

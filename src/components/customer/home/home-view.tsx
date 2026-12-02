@@ -1,18 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import {
   ArrowRight,
   Bell,
   Check,
-  Clock3,
-  Info,
   Zap,
 } from "lucide-react";
 import { Brand } from "@/components/customer/brand";
 import { BannerCarousel } from "@/components/customer/home/banner-carousel";
+import { PrimaryActionHub } from "@/components/customer/home/primary-action-hub";
 import { ShortcutMenuGrid } from "@/components/customer/home/shortcut-menu-grid";
 import { OrderCard } from "@/components/customer/order-card";
 import { SectionHeading } from "@/components/customer/headers";
@@ -55,7 +53,9 @@ export function HomeView() {
     () => orders.find((order) => isActiveOrder(order.status)),
     [orders],
   );
-  const latest = active ?? orders[0];
+  const latest = active
+    ? orders.find((order) => !isActiveOrder(order.status))
+    : orders[0];
 
   function startOrder(service: ServiceType | null) {
     resetDraft();
@@ -82,61 +82,42 @@ export function HomeView() {
         <BannerCarousel />
       </div>
 
-      <div className="mt-2.5 flex gap-2 px-4">
-        {active ? (
-          <>
-            <Link
-              href={`/pesanan/${active.id}`}
-              className="cta-shadow brand-gradient flex h-11 flex-1 items-center justify-center gap-2 rounded-[13px] text-[12px] font-bold text-white transition-transform active:scale-[0.995]"
-            >
-              Lacak Pesanan <ArrowRight className="size-4" />
-            </Link>
-            <button
-              type="button"
-              onClick={() => startOrder(null)}
-              className="h-11 shrink-0 rounded-[13px] border border-line-strong bg-white px-4 text-[11px] font-bold text-ink-soft transition-colors active:bg-brand-mist"
-            >
-              Pesan Baru
-            </button>
-          </>
-        ) : (
-          <button
-            type="button"
-            onClick={() => startOrder(null)}
-            className="cta-shadow brand-gradient flex h-11 flex-1 items-center justify-center gap-2 rounded-[13px] text-[12px] font-bold text-white transition-transform active:scale-[0.995]"
-          >
-            Pesan Sekarang <ArrowRight className="size-4" />
-          </button>
-        )}
+      <div className="mt-3.5 px-4">
+        <PrimaryActionHub
+          activeOrder={active}
+          orders={orders}
+          onStartOrder={() => startOrder(null)}
+        />
+      </div>
+
+      <div className="mt-4 px-4">
+        <ShortcutMenuGrid onStartOrder={startOrder} />
       </div>
 
       <div className="mt-3 px-4">
-        <ShortcutMenuGrid activeOrderId={active?.id} onStartOrder={startOrder} />
-      </div>
-
-      <div className="mt-3 px-4">
-        <div className="panel flex items-start gap-3 border border-line/70 p-3.5">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-warn-soft text-[#c28a1c]">
-            <Clock3 className="size-[17px]" strokeWidth={1.9} />
+        <button
+          type="button"
+          onClick={() => startOrder(null)}
+          className="relative flex w-full items-center gap-3 overflow-hidden rounded-[16px] border border-[#d6e4ff] bg-[#f2f7ff] p-3.5"
+        >
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-brand-deep">
+            <Zap className="size-[17px]" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-[9px] font-semibold tracking-[0.5px] text-ink-muted uppercase">
-              Cutoff pemesanan hari ini
-            </p>
-            <b className="mt-0.5 block text-[13px] font-extrabold tracking-[-0.2px]">
-              Maks. {CUTOFF_LABEL}
+            <b className="block text-left text-[11.5px] font-bold text-[#102a56]">
+              Diskon 10% pesanan pertama bulan ini
             </b>
-            <p className="mt-0.5 text-[9.5px] text-ink-muted">
-              Berlaku untuk Frozen &amp; Chilled
+            <p className="mt-0.5 text-left text-[10px] text-[#526a8a]">
+              Pakai kode <span className="font-bold">JAMSUMKMI0</span> saat checkout.
             </p>
           </div>
-          <Info className="mt-0.5 size-3.5 shrink-0 text-[#7b8a9e]" />
-        </div>
+          <ArrowRight className="size-4 text-brand-deep" />
+        </button>
       </div>
 
       <div className="mt-4 px-4">
         <SectionHeading
-          title="Pesanan Terakhir"
+          title={active ? "Riwayat Terbaru" : "Pesanan Terakhir"}
           actionLabel="Lihat Semua"
           actionHref="/riwayat"
         />
@@ -144,35 +125,16 @@ export function HomeView() {
           <OrderCard order={latest} />
         ) : (
           <div className="rounded-[16px] border border-dashed border-line-strong bg-white/70 p-5 text-center">
-            <p className="text-[12px] font-semibold">Belum ada pesanan</p>
-            <Link
-              href="/pesan/barang"
-              className="mt-1 inline-block text-[11px] font-semibold text-brand-deep"
+            <p className="text-[12px] font-semibold">Belum ada riwayat pesanan</p>
+            <button
+              type="button"
+              onClick={() => startOrder(null)}
+              className="mt-1 text-[11px] font-semibold text-brand-deep"
             >
               Buat pesanan pertama →
-            </Link>
+            </button>
           </div>
         )}
-      </div>
-
-      <div className="mt-3 px-4">
-        <Link
-          href="/pesan/barang"
-          className="relative flex items-center gap-3 overflow-hidden rounded-[16px] border border-[#d6e4ff] bg-[#f2f7ff] p-3.5"
-        >
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-brand-deep">
-            <Zap className="size-[17px]" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <b className="block text-[11px] font-bold text-[#102a56]">
-              Diskon 10% pesanan pertama bulan ini
-            </b>
-            <p className="mt-0.5 text-[9.5px] text-[#526a8a]">
-              Pakai kode <span className="font-bold">JAMSUMKMI0</span> saat checkout.
-            </p>
-          </div>
-          <ArrowRight className="size-4 text-brand-deep" />
-        </Link>
       </div>
 
       <div className="mt-3 flex items-center justify-center gap-1.5 px-4 pb-2 text-[9px] text-ink-muted">
