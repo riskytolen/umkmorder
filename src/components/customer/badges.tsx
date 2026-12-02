@@ -51,8 +51,8 @@ export function StatusIcon({ status, className }: { status: OrderStatus; classNa
 }
 
 const serviceTone: Record<ServiceType, { tile: string; icon: string }> = {
-  Frozen: { tile: "bg-info-soft", icon: "text-info" },
-  Chilled: { tile: "bg-brand-soft", icon: "text-brand-deep" },
+  Frozen: { tile: "bg-brand-soft", icon: "text-brand-deep" },
+  Chilled: { tile: "bg-info-soft", icon: "text-info" },
 };
 
 export function ServiceIcon({

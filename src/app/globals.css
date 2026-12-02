@@ -5,19 +5,22 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-brand: #12b891;
-  --color-brand-deep: #0b7f63;
-  --color-brand-dark: #0a7359;
-  --color-brand-soft: #e7f7f2;
-  --color-brand-mist: #f1fbf7;
-  --color-ink: #12211f;
-  --color-ink-soft: #445551;
-  --color-ink-muted: #5c6b67;
-  --color-canvas: #f4f8f7;
-  --color-line: #e8eeec;
-  --color-line-strong: #dbe5e1;
-  --color-info: #3983f9;
-  --color-info-soft: #eaf2ff;
+  --color-brand: #1769e8;
+  --color-brand-deep: #0e4da4;
+  --color-brand-dark: #0a3e86;
+  --color-brand-soft: #eaf2ff;
+  --color-brand-mist: #f4f8ff;
+  --color-ink: #10223f;
+  --color-ink-soft: #41536e;
+  --color-ink-muted: #5f7089;
+  --color-canvas: #f4f7fc;
+  --color-line: #e6ecf5;
+  --color-line-strong: #d8e2f0;
+  --color-info: #0e9aa8;
+  --color-info-soft: #e6f8fa;
+  --color-success: #0f9d6a;
+  --color-success-soft: #e8f8f0;
+  --color-success-dark: #0a6b48;
   --color-warn: #e8a020;
   --color-warn-soft: #fff6e5;
   --color-danger: #d1544a;
@@ -74,38 +77,38 @@
 
 :root {
   color-scheme: light;
-  --background: #f4f8f7;
-  --foreground: #12211f;
+  --background: #f4f7fc;
+  --foreground: #10223f;
   --card: #ffffff;
-  --card-foreground: #12211f;
+  --card-foreground: #10223f;
   --popover: #ffffff;
-  --popover-foreground: #12211f;
-  --primary: #0f9d7a;
+  --popover-foreground: #10223f;
+  --primary: #1769e8;
   --primary-foreground: #ffffff;
-  --secondary: #eef7f3;
-  --secondary-foreground: #12211f;
-  --muted: #f1f5f4;
-  --muted-foreground: #7d8b88;
-  --accent: #e7f7f2;
-  --accent-foreground: #0b7f63;
+  --secondary: #eaf2ff;
+  --secondary-foreground: #10223f;
+  --muted: #f0f4fa;
+  --muted-foreground: #6b7c95;
+  --accent: #eaf2ff;
+  --accent-foreground: #0e4da4;
   --destructive: #d1544a;
-  --border: #e8eeec;
-  --input: #dfe8e4;
-  --ring: #12b891;
-  --chart-1: #12b891;
-  --chart-2: #3983f9;
+  --border: #e6ecf5;
+  --input: #dbe4f0;
+  --ring: #1769e8;
+  --chart-1: #1769e8;
+  --chart-2: #0ea5e9;
   --chart-3: #f5a524;
   --chart-4: #9360ee;
-  --chart-5: #53c7ac;
+  --chart-5: #60a5fa;
   --radius: 14px;
   --sidebar: #ffffff;
-  --sidebar-foreground: #12211f;
-  --sidebar-primary: #12b891;
+  --sidebar-foreground: #10223f;
+  --sidebar-primary: #1769e8;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e7f7f2;
-  --sidebar-accent-foreground: #12211f;
-  --sidebar-border: #e8eeec;
-  --sidebar-ring: #12b891;
+  --sidebar-accent: #eaf2ff;
+  --sidebar-accent-foreground: #10223f;
+  --sidebar-border: #e6ecf5;
+  --sidebar-ring: #1769e8;
 }
 
 @layer base {
@@ -118,8 +121,8 @@
     scroll-behavior: smooth;
   }
   body {
-    background: #f4f8f7;
-    color: #12211f;
+    background: #f4f7fc;
+    color: #10223f;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -129,8 +132,8 @@
     cursor: pointer;
   }
   ::selection {
-    background: #bff0e2;
-    color: #0b3f33;
+    background: #cfe0ff;
+    color: #0a3e86;
   }
 }
 
@@ -151,7 +154,7 @@
     max-width: 520px;
     margin-inline: auto;
     min-height: 100dvh;
-    background: #f4f8f7;
+    background: #f4f7fc;
     position: relative;
   }
 
@@ -165,19 +168,19 @@
     margin-bottom: 7px;
     font-size: 12px;
     font-weight: 600;
-    color: #445551;
+    color: #41536e;
   }
 
   .brand-gradient {
-    background-image: linear-gradient(135deg, #12b891 0%, #0f9d7a 55%, #0b8a6b 100%);
+    background-image: linear-gradient(135deg, #1d6ff0 0%, #1769e8 45%, #0e4da4 100%);
   }
 
   .cta-shadow {
-    box-shadow: 0 10px 24px -10px rgba(15, 157, 122, 0.65);
+    box-shadow: 0 10px 24px -10px rgba(23, 105, 232, 0.6);
   }
 
   .card-shadow {
-    box-shadow: 0 12px 30px -24px rgba(18, 33, 31, 0.35);
+    box-shadow: 0 12px 30px -24px rgba(16, 34, 63, 0.35);
   }
 }
 
@@ -227,10 +230,10 @@
 @media (min-width: 560px) {
   body {
     background:
-      radial-gradient(circle at 15% 10%, #e2f5ee 0%, transparent 45%),
-      radial-gradient(circle at 85% 0%, #eef7fb 0%, transparent 40%), #eef4f2;
+      radial-gradient(circle at 15% 10%, #e6efff 0%, transparent 45%),
+      radial-gradient(circle at 85% 0%, #eef4ff 0%, transparent 40%), #eef3fb;
   }
   .app-frame {
-    box-shadow: 0 30px 80px -40px rgba(11, 61, 50, 0.35);
+    box-shadow: 0 30px 80px -40px rgba(16, 34, 63, 0.35);
   }
 }

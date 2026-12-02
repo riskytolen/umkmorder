@@ -29,7 +29,7 @@ export function StepProgress({ current }: { current: 1 | 2 | 3 | 4 }) {
                   "relative z-10 grid size-[26px] place-items-center rounded-full border-2 text-[10.5px] font-bold transition-colors",
                   done && "border-brand bg-brand text-white",
                   active && "border-brand bg-white text-brand-dark ring-4 ring-brand/12",
-                  !done && !active && "border-line-strong bg-white text-[#697773]",
+                  !done && !active && "border-line-strong bg-white text-[#69788c]",
                 )}
               >
                 {done ? <Check className="size-3.5" strokeWidth={3} /> : item.step}
@@ -37,7 +37,7 @@ export function StepProgress({ current }: { current: 1 | 2 | 3 | 4 }) {
               <span
                 className={cn(
                   "text-center text-[9.5px] leading-none",
-                  active ? "font-bold text-brand-dark" : done ? "font-medium text-ink-soft" : "text-[#697773]",
+                  active ? "font-bold text-brand-dark" : done ? "font-medium text-ink-soft" : "text-[#69788c]",
                 )}
               >
                 {item.label}

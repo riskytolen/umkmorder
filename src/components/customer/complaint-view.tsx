@@ -132,11 +132,11 @@ export function ComplaintView({ id }: { id: string }) {
                 description: "Prototype: pemilih file belum diaktifkan.",
               })
             }
-            className="mt-2.5 flex w-full flex-col items-center gap-1.5 rounded-[12px] border border-dashed border-line-strong bg-[#fbfdfc] py-5 text-ink-muted"
+            className="mt-2.5 flex w-full flex-col items-center gap-1.5 rounded-[12px] border border-dashed border-line-strong bg-[#fbfcff] py-5 text-ink-muted"
           >
             <Camera className="size-5" />
             <span className="text-[9.5px]">Ketuk untuk menambahkan foto</span>
-            <span className="text-[8px] text-[#7a8783]">JPG/PNG maksimal 5 MB</span>
+            <span className="text-[8px] text-[#7b8a9e]">JPG/PNG maksimal 5 MB</span>
           </button>
         </section>
 

@@ -24,7 +24,7 @@ export function OrderCard({ order }: { order: CustomerOrder }) {
           {order.createdLabel} · {order.dropoff.label}
         </span>
       </div>
-      <ChevronRight className="size-4 shrink-0 text-[#697773]" />
+      <ChevronRight className="size-4 shrink-0 text-[#69788c]" />
     </Link>
   );
 }

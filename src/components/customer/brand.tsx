@@ -20,7 +20,7 @@ export function BrandMark({ className }: { className?: string }) {
 export function Brand({ className }: { className?: string }) {
   return (
     <div className={cn("flex items-center gap-2.5", className)}>
-      <span className="brand-gradient grid size-9 place-items-center rounded-[11px] text-white shadow-[0_8px_18px_-10px_rgba(15,157,122,0.9)]">
+      <span className="brand-gradient grid size-9 place-items-center rounded-[11px] text-white shadow-[0_8px_18px_-10px_rgba(23,105,232,0.85)]">
         <BrandMark className="size-[19px]" />
       </span>
       <span className="min-w-0">

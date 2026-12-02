@@ -91,12 +91,12 @@ export function OrderStatusView({ id }: { id: string }) {
     order.status === "Bermasalah"
       ? "bg-danger text-white"
       : order.status === "Pengantaran"
-        ? "bg-info text-white"
+        ? "bg-brand text-white"
         : order.status === "Selesai"
-          ? "bg-brand text-white"
+          ? "bg-success text-white"
           : order.status === "Dibatalkan"
-            ? "bg-[#f0f2f2] text-[#7d8b88]"
-            : "bg-white text-brand-deep ring-1 ring-[#cdeee1]";
+            ? "bg-[#f0f2f2] text-[#7d8ba0]"
+            : "bg-white text-brand-deep ring-1 ring-[#cfe0ff]";
 
   return (
     <>
@@ -109,7 +109,7 @@ export function OrderStatusView({ id }: { id: string }) {
 
       <div className="px-4 pb-8">
         <section className="panel overflow-hidden border border-line/70">
-          <div className="relative bg-gradient-to-br from-[#f2fbf7] to-[#e5f8f0] p-4">
+          <div className="relative bg-gradient-to-br from-[#f3f8ff] to-[#e3edff] p-4">
             <div className="flex items-start gap-3">
               <span className={`grid size-11 shrink-0 place-items-center rounded-full ${tone}`}>
                 <StatusIcon status={order.status} className="size-5" />
@@ -118,10 +118,10 @@ export function OrderStatusView({ id }: { id: string }) {
                 <p className="text-[9px] font-semibold tracking-[0.5px] text-ink-muted uppercase">
                   {orderStatusLabel[order.status]}
                 </p>
-                <h1 className="mt-0.5 text-[15px] leading-tight font-extrabold tracking-[-0.3px] text-[#0b3a2f]">
+                <h1 className="mt-0.5 text-[15px] leading-tight font-extrabold tracking-[-0.3px] text-[#0e2f5e]">
                   {orderStatusHeadline[order.status]}
                 </h1>
-                <p className="mt-1 text-[10px] leading-relaxed text-[#58766c]">
+                <p className="mt-1 text-[10px] leading-relaxed text-[#5a6f8c]">
                   {orderStatusDescription[order.status]}
                 </p>
               </div>
@@ -129,7 +129,7 @@ export function OrderStatusView({ id }: { id: string }) {
             <div className="mt-3 flex items-center gap-1.5 rounded-[10px] bg-white/80 px-2.5 py-2">
               <Clock3 className="size-3.5 text-brand-deep" />
               <span className="text-[9px] text-ink-muted">Estimasi</span>
-              <b className="ml-auto text-[10px] font-bold text-[#0b3a2f]">
+              <b className="ml-auto text-[10px] font-bold text-[#0e2f5e]">
                 {etaLabel(order)}
               </b>
             </div>
@@ -211,7 +211,7 @@ export function OrderStatusView({ id }: { id: string }) {
             </div>
 
             {order.notes ? (
-              <p className="rounded-[10px] bg-[#f7faf9] px-2.5 py-2 text-[9.5px] leading-relaxed text-ink-muted">
+              <p className="rounded-[10px] bg-[#f7f9fd] px-2.5 py-2 text-[9.5px] leading-relaxed text-ink-muted">
                 Catatan: {order.notes}
               </p>
             ) : null}
@@ -260,7 +260,7 @@ export function OrderStatusView({ id }: { id: string }) {
           href={`/komplain/${order.id}`}
           className="mt-3 flex items-center gap-2.5 rounded-[14px] border border-line bg-white p-3.5"
         >
-          <span className="grid size-8 place-items-center rounded-full bg-[#f4f7f5] text-ink-muted">
+          <span className="grid size-8 place-items-center rounded-full bg-[#f4f7fc] text-ink-muted">
             <MessageSquareWarning className="size-4" />
           </span>
           <div className="min-w-0 flex-1">

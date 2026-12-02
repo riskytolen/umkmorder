@@ -130,7 +130,7 @@ export function HomeView() {
               Berlaku untuk Frozen &amp; Chilled
             </p>
           </div>
-          <Info className="mt-0.5 size-3.5 shrink-0 text-[#7a8783]" />
+          <Info className="mt-0.5 size-3.5 shrink-0 text-[#7b8a9e]" />
         </div>
       </div>
 
@@ -158,16 +158,16 @@ export function HomeView() {
       <div className="mt-3 px-4">
         <Link
           href="/pesan/barang"
-          className="relative flex items-center gap-3 overflow-hidden rounded-[16px] border border-[#d9efe6] bg-[#effaf5] p-3.5"
+          className="relative flex items-center gap-3 overflow-hidden rounded-[16px] border border-[#d6e4ff] bg-[#f2f7ff] p-3.5"
         >
           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-brand-deep">
             <Zap className="size-[17px]" />
           </span>
           <div className="min-w-0 flex-1">
-            <b className="block text-[11px] font-bold text-[#0d3a2f]">
+            <b className="block text-[11px] font-bold text-[#102a56]">
               Diskon 10% pesanan pertama bulan ini
             </b>
-            <p className="mt-0.5 text-[9.5px] text-[#4f6b61]">
+            <p className="mt-0.5 text-[9.5px] text-[#526a8a]">
               Pakai kode <span className="font-bold">JAMSUMKMI0</span> saat checkout.
             </p>
           </div>

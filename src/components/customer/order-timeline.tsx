@@ -26,7 +26,7 @@ function StepDot({ state }: { state: TimelineStep["state"] }) {
   }
   return (
     <span className="relative z-10 grid size-[18px] place-items-center rounded-full border-2 border-line-strong bg-white">
-      <span className="size-[5px] rounded-full bg-[#ccd7d3]" />
+      <span className="size-[5px] rounded-full bg-[#ccd7e6]" />
     </span>
   );
 }
@@ -59,7 +59,7 @@ export function OrderTimeline({ steps }: { steps: TimelineStep[] }) {
                 <b
                   className={cn(
                     "text-[11.5px] leading-tight font-bold",
-                    step.state === "pending" ? "text-[#697773] font-medium" : "text-ink",
+                    step.state === "pending" ? "text-[#69788c] font-medium" : "text-ink",
                     step.state === "issue" && "text-[#b6483f]",
                   )}
                 >
@@ -68,7 +68,7 @@ export function OrderTimeline({ steps }: { steps: TimelineStep[] }) {
                 <span
                   className={cn(
                     "shrink-0 text-[9px] whitespace-nowrap",
-                    step.state === "pending" ? "text-[#7a8783]" : "text-ink-muted",
+                    step.state === "pending" ? "text-[#7b8a9e]" : "text-ink-muted",
                   )}
                 >
                   {step.time ? `${step.time} WIB` : "—"}
@@ -77,7 +77,7 @@ export function OrderTimeline({ steps }: { steps: TimelineStep[] }) {
               <p
                 className={cn(
                   "mt-0.5 text-[10px] leading-snug",
-                  step.state === "pending" ? "text-[#7a8783]" : "text-ink-muted",
+                  step.state === "pending" ? "text-[#7b8a9e]" : "text-ink-muted",
                 )}
               >
                 {step.description}

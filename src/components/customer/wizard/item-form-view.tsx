@@ -197,12 +197,12 @@ export function ItemFormView() {
           </div>
         </section>
 
-        <section className="mt-3 flex items-start gap-2.5 rounded-[14px] border border-[#d9efe6] bg-[#f1fbf7] p-3.5">
+        <section className="mt-3 flex items-start gap-2.5 rounded-[14px] border border-[#d6e4ff] bg-[#f1f6ff] p-3.5">
           <span className="grid size-7 shrink-0 place-items-center rounded-full bg-white text-brand-deep">
             <TempIcon className="size-3.5" />
           </span>
-          <div className="text-[10px] leading-relaxed text-[#4f6f64]">
-            <b className="font-semibold text-[#0d3a2f]">
+          <div className="text-[10px] leading-relaxed text-[#526a8a]">
+            <b className="font-semibold text-[#102a56]">
               {meta ? `Penanganan ${meta.label}` : "Penanganan barang"}
             </b>
             <br />

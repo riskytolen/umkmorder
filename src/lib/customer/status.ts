@@ -14,10 +14,10 @@ export const orderStatusClass: Record<OrderStatus, string> = {
   Menunggu: "bg-warn-soft text-[#a87313]",
   Divalidasi: "bg-brand-soft text-brand-dark",
   Pickup: "bg-brand-soft text-brand-dark",
-  Pengantaran: "bg-info-soft text-[#2a5fb5]",
-  Selesai: "bg-brand-soft text-brand-dark",
+  Pengantaran: "bg-brand-soft text-brand-dark",
+  Selesai: "bg-success-soft text-success-dark",
   Bermasalah: "bg-danger-soft text-[#b6483f]",
-  Dibatalkan: "bg-[#f0f2f2] text-[#66736f]",
+  Dibatalkan: "bg-[#f0f2f2] text-[#69788c]",
 };
 
 export const orderStatusHeadline: Record<OrderStatus, string> = {

@@ -210,7 +210,7 @@ export function AccountView() {
                     "grid size-8 shrink-0 place-items-center rounded-full",
                     item.danger
                       ? "bg-danger-soft text-danger"
-                      : "bg-[#f2f7f5] text-[#4f7a6d]",
+                      : "bg-[#f2f6fd] text-[#4f6b8a]",
                   )}
                 >
                   <Icon className="size-4" strokeWidth={1.8} />
@@ -228,13 +228,13 @@ export function AccountView() {
                     {item.description}
                   </span>
                 </span>
-                <ChevronRight className="size-4 shrink-0 text-[#7a8783]" />
+                <ChevronRight className="size-4 shrink-0 text-[#7b8a9e]" />
               </button>
             );
           })}
         </section>
 
-        <p className="mt-3 text-center text-[9px] text-[#697773]">
+        <p className="mt-3 text-center text-[9px] text-[#69788c]">
           JAMS Logistics · Versi demo 1.0
         </p>
       </div>
@@ -260,33 +260,33 @@ export function AccountView() {
               <div className="grid gap-3">
                 <div>
                   <span className="field-label">Nama pemilik</span>
-                  <div className="rounded-[11px] bg-[#f7faf9] px-3 py-2.5 text-[12px] font-semibold">
+                  <div className="rounded-[11px] bg-[#f7f9fd] px-3 py-2.5 text-[12px] font-semibold">
                     {CUSTOMER.name}
                   </div>
                 </div>
                 <div>
                   <span className="field-label">Nama usaha</span>
-                  <div className="rounded-[11px] bg-[#f7faf9] px-3 py-2.5 text-[12px] font-semibold">
+                  <div className="rounded-[11px] bg-[#f7f9fd] px-3 py-2.5 text-[12px] font-semibold">
                     {CUSTOMER.business}
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
                     <span className="field-label">WhatsApp</span>
-                    <div className="rounded-[11px] bg-[#f7faf9] px-3 py-2.5 text-[11px] font-semibold">
+                    <div className="rounded-[11px] bg-[#f7f9fd] px-3 py-2.5 text-[11px] font-semibold">
                       {CUSTOMER.phone}
                     </div>
                   </div>
                   <div>
                     <span className="field-label">Kategori</span>
-                    <div className="rounded-[11px] bg-[#f7faf9] px-3 py-2.5 text-[11px] font-semibold">
+                    <div className="rounded-[11px] bg-[#f7f9fd] px-3 py-2.5 text-[11px] font-semibold">
                       Frozen food
                     </div>
                   </div>
                 </div>
                 <div>
                   <span className="field-label">Email</span>
-                  <div className="rounded-[11px] bg-[#f7faf9] px-3 py-2.5 text-[11px] font-semibold">
+                  <div className="rounded-[11px] bg-[#f7f9fd] px-3 py-2.5 text-[11px] font-semibold">
                     {CUSTOMER.email}
                   </div>
                 </div>
@@ -405,7 +405,7 @@ export function AccountView() {
                   <b className="text-[10.5px] text-ink">4. Klaim.</b> Klaim kerusakan
                   disampaikan maksimal 1x24 jam setelah barang diterima dengan bukti foto.
                 </p>
-                <p className="text-[8.5px] text-[#697773]">
+                <p className="text-[8.5px] text-[#69788c]">
                   Dokumen ini adalah contoh untuk prototype aplikasi.
                 </p>
               </div>

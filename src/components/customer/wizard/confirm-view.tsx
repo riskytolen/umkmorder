@@ -159,7 +159,7 @@ export function ConfirmView() {
             </Link>
           </div>
 
-          <div className="mt-3 flex items-center gap-2.5 rounded-[11px] bg-[#f7faf9] p-2.5">
+          <div className="mt-3 flex items-center gap-2.5 rounded-[11px] bg-[#f7f9fd] p-2.5">
             <ServiceIcon service={draft.service || "Frozen"} size="sm" />
             <div className="min-w-0 flex-1">
               <b className="block truncate text-[11.5px] font-bold">{draft.description}</b>
@@ -220,7 +220,7 @@ export function ConfirmView() {
             </div>
           </div>
 
-          <div className="mt-3 flex items-center justify-between rounded-[10px] bg-[#f7faf9] px-2.5 py-2 text-[10px]">
+          <div className="mt-3 flex items-center justify-between rounded-[10px] bg-[#f7f9fd] px-2.5 py-2 text-[10px]">
             <span className="inline-flex items-center gap-1.5 text-ink-soft">
               <CalendarDays className="size-3 text-ink-muted" /> {scheduleDate}
             </span>
@@ -315,7 +315,7 @@ export function ConfirmView() {
             })}
           </div>
 
-          <div className="mt-2.5 rounded-[10px] bg-[#f7faf9] px-3 py-2 text-[9px] leading-relaxed text-ink-muted">
+          <div className="mt-2.5 rounded-[10px] bg-[#f7f9fd] px-3 py-2 text-[9px] leading-relaxed text-ink-muted">
             {method === "Transfer"
               ? "Instruksi transfer dikirim setelah pesanan dibuat. Verifikasi maksimal 10 menit pada jam operasional."
               : method === "QRIS"
@@ -329,7 +329,7 @@ export function ConfirmView() {
             type="checkbox"
             checked={terms}
             onChange={(event) => setTerms(event.target.checked)}
-            className="mt-0.5 size-4 shrink-0 accent-[#0f9d7a]"
+            className="mt-0.5 size-4 shrink-0 accent-[#1769e8]"
           />
           <span className="text-[10px] leading-relaxed text-ink-soft">
             Saya menyetujui{" "}

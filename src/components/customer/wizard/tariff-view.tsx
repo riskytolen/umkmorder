@@ -115,7 +115,7 @@ export function TariffView() {
             <h2 className="text-[13px] font-bold">Ringkasan Pengiriman</h2>
           </div>
           <div className="mt-3 grid grid-cols-3 gap-2">
-            <div className="rounded-[11px] bg-[#f7faf9] px-2.5 py-2">
+            <div className="rounded-[11px] bg-[#f7f9fd] px-2.5 py-2">
               <span className="flex items-center gap-1 text-[8.5px] text-ink-muted">
                 <MapPin className="size-2.5" /> Jarak
               </span>
@@ -123,7 +123,7 @@ export function TariffView() {
                 {distanceKm.toLocaleString("id-ID", { maximumFractionDigits: 1 })} km
               </b>
             </div>
-            <div className="rounded-[11px] bg-[#f7faf9] px-2.5 py-2">
+            <div className="rounded-[11px] bg-[#f7f9fd] px-2.5 py-2">
               <span className="flex items-center gap-1 text-[8.5px] text-ink-muted">
                 <Scale className="size-2.5" /> Berat
               </span>
@@ -131,7 +131,7 @@ export function TariffView() {
                 {weightLabel(weightKg)}
               </b>
             </div>
-            <div className="rounded-[11px] bg-[#f7faf9] px-2.5 py-2">
+            <div className="rounded-[11px] bg-[#f7f9fd] px-2.5 py-2">
               <span className="flex items-center gap-1 text-[8.5px] text-ink-muted">
                 <Snowflake className="size-2.5" /> Layanan
               </span>
@@ -203,7 +203,7 @@ export function TariffView() {
             ) : null}
           </div>
 
-          <div className="mt-3 flex items-start gap-2 rounded-[11px] bg-[#f7faf9] p-2.5 text-[9px] leading-relaxed text-ink-muted">
+          <div className="mt-3 flex items-start gap-2 rounded-[11px] bg-[#f7f9fd] p-2.5 text-[9px] leading-relaxed text-ink-muted">
             <Info className="mt-0.5 size-3 shrink-0" />
             Tarif {rupiah(quote.pricePerKg)}/kg sudah termasuk sampai{" "}
             {MINIMUM_WEIGHT_KG.toLocaleString("id-ID")} kg. Berat di bawah{" "}
@@ -222,7 +222,7 @@ export function TariffView() {
             <div className="mt-2.5 flex items-center justify-between rounded-[11px] border border-brand/25 bg-brand-mist px-3 py-2.5">
               <div>
                 <b className="text-[11.5px] font-bold text-brand-dark">{draft.promoCode}</b>
-                <p className="mt-0.5 text-[9px] text-[#4f7a6d]">
+                <p className="mt-0.5 text-[9px] text-[#4f6b8a]">
                   Diskon 10% (maks. Rp10.000)
                 </p>
               </div>
@@ -230,7 +230,7 @@ export function TariffView() {
                 type="button"
                 onClick={removePromo}
                 aria-label="Hapus promo"
-                className="grid size-7 place-items-center rounded-full bg-white text-[#7d8b88]"
+                className="grid size-7 place-items-center rounded-full bg-white text-[#7d8ba0]"
               >
                 <X className="size-3.5" />
               </button>
@@ -254,18 +254,18 @@ export function TariffView() {
           )}
         </section>
 
-        <section className="mt-3 rounded-[16px] border border-[#cdeee1] bg-gradient-to-br from-[#effbf6] to-[#e2f7ee] p-4">
+        <section className="mt-3 rounded-[16px] border border-[#cfe0ff] bg-gradient-to-br from-[#f0f6ff] to-[#dfeaff] p-4">
           <div className="flex items-end justify-between">
             <div>
-              <span className="text-[9.5px] font-semibold tracking-[0.5px] text-[#5c7a70] uppercase">
+              <span className="text-[9.5px] font-semibold tracking-[0.5px] text-[#5a6f8c] uppercase">
                 Total Biaya
               </span>
               <div className="mt-0.5 flex items-baseline gap-2">
-                <b className="text-[24px] leading-none font-extrabold tracking-[-0.8px] text-[#0b3a2f]">
+                <b className="text-[24px] leading-none font-extrabold tracking-[-0.8px] text-[#0e2f5e]">
                   {rupiah(quote.total)}
                 </b>
                 {quote.discount > 0 ? (
-                  <span className="text-[10px] text-[#8aa197] line-through">
+                  <span className="text-[10px] text-[#8a9bb3] line-through">
                     {rupiah(quote.total + quote.discount)}
                   </span>
                 ) : null}
@@ -273,7 +273,7 @@ export function TariffView() {
             </div>
             <ServiceIcon service={draft.service || "Frozen"} size="sm" />
           </div>
-          <p className="mt-1.5 text-[9px] text-[#5c7a70]">
+          <p className="mt-1.5 text-[9px] text-[#5a6f8c]">
             Termasuk penanganan cold chain &amp; pemeriksaan suhu.
           </p>
         </section>

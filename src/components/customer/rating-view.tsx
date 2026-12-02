@@ -86,7 +86,7 @@ export function RatingView({ id }: { id: string }) {
                     "size-8 transition-colors",
                     value <= rating
                       ? "fill-[#f5a524] text-[#f5a524]"
-                      : "fill-transparent text-[#dbe5e1]",
+                      : "fill-transparent text-[#d8e2f0]",
                   )}
                   strokeWidth={1.6}
                 />

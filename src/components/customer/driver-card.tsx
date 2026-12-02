@@ -24,7 +24,7 @@ export function DriverCard({ driver, orderId }: { driver: Driver; orderId: strin
       </div>
 
       <div className="mt-3 flex items-center gap-3">
-        <Avatar className="size-12 border-2 border-white shadow-[0_4px_12px_-6px_rgba(18,33,31,0.4)]">
+        <Avatar className="size-12 border-2 border-white shadow-[0_4px_12px_-6px_rgba(16,34,63,0.4)]">
           <AvatarFallback className="brand-gradient text-[13px] font-bold text-white">
             {driver.name
               .split(" ")
@@ -37,7 +37,7 @@ export function DriverCard({ driver, orderId }: { driver: Driver; orderId: strin
           <b className="block truncate text-[12.5px] font-bold">{driver.name}</b>
           <p className="mt-0.5 truncate text-[10px] text-ink-muted">{driver.vehicle}</p>
           <div className="mt-1 flex items-center gap-2">
-            <span className="rounded-md bg-[#f2f6f4] px-1.5 py-0.5 text-[9px] font-semibold text-ink-soft">
+            <span className="rounded-md bg-[#f2f5fb] px-1.5 py-0.5 text-[9px] font-semibold text-ink-soft">
               {driver.plate}
             </span>
             <span className="inline-flex items-center gap-0.5 text-[9.5px] font-semibold text-[#b1812a]">

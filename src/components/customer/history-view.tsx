@@ -63,7 +63,7 @@ export function HistoryView() {
             <span
               className={cn(
                 "rounded-full px-1 text-[8.5px]",
-                filter === item ? "bg-white/20 text-white" : "bg-[#f2f6f4] text-ink-muted",
+                filter === item ? "bg-white/20 text-white" : "bg-[#f2f5fb] text-ink-muted",
               )}
             >
               {counts[item]}
@@ -119,7 +119,7 @@ export function HistoryView() {
             href={`/komplain/${complaintTarget.id}`}
             className="flex items-center gap-2.5 rounded-[14px] border border-line bg-white p-3.5"
           >
-            <span className="grid size-8 place-items-center rounded-full bg-[#f4f7f5] text-ink-muted">
+            <span className="grid size-8 place-items-center rounded-full bg-[#f4f7fc] text-ink-muted">
               <MessageSquareWarning className="size-4" />
             </span>
             <div className="min-w-0 flex-1">

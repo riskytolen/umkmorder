@@ -66,14 +66,14 @@ export function ShortcutMenuGrid({
       key: "frozen",
       label: "Frozen",
       icon: Snowflake,
-      tile: "bg-info-soft text-info",
+      tile: "bg-brand-soft text-brand-deep",
       service: "Frozen",
     },
     {
       key: "chilled",
       label: "Chilled",
       icon: Thermometer,
-      tile: "bg-brand-soft text-brand-deep",
+      tile: "bg-info-soft text-info",
       service: "Chilled",
     },
     {
@@ -95,7 +95,7 @@ export function ShortcutMenuGrid({
       key: "address",
       label: "Alamat",
       icon: MapPin,
-      tile: "bg-[#eef9f1] text-[#3f8f5c]",
+      tile: "bg-[#e9f8fb] text-[#0f7f95]",
       href: "/akun?menu=address",
     },
     {
@@ -125,13 +125,13 @@ export function ShortcutMenuGrid({
     <>
       <div>
         <SectionHeading title="Menu Cepat" />
-        <div className="relative overflow-hidden rounded-[18px] border border-line/70 bg-white p-2.5 shadow-[0_16px_32px_-30px_rgba(18,33,31,0.45)]">
+        <div className="relative overflow-hidden rounded-[18px] border border-line/70 bg-white p-2.5 shadow-[0_16px_32px_-30px_rgba(16,34,63,0.35)]">
           <div className="pointer-events-none absolute -top-10 -right-8 size-24 rounded-full bg-brand-soft/60 blur-2xl" />
           <div className="relative grid grid-cols-4 gap-1.5">
             {shortcuts.map((item) => {
               const Icon = item.icon;
               const shortcutClassName =
-                "group flex min-h-[80px] flex-col items-center justify-center gap-1.5 rounded-[13px] px-1 py-2.5 text-center transition-[background-color,transform] duration-150 hover:bg-[#f7fbf9] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+                "group flex min-h-[80px] flex-col items-center justify-center gap-1.5 rounded-[13px] px-1 py-2.5 text-center transition-[background-color,transform] duration-150 hover:bg-[#f7faff] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
               const content = (
                 <>
                   <span
@@ -238,7 +238,7 @@ export function ShortcutMenuGrid({
                       index !== tariffRows.length - 1 && "border-b border-line/70",
                     )}
                   >
-                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#f2f7f5] text-[#4f7a6d]">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#f2f6fd] text-[#4f6b8a]">
                       <Icon className="size-3.5" strokeWidth={1.9} />
                     </span>
                     <span className="min-w-0 flex-1 text-[10px] font-medium text-ink-muted">
@@ -252,7 +252,7 @@ export function ShortcutMenuGrid({
               })}
             </div>
 
-            <p className="mt-3 rounded-[11px] bg-[#f7faf9] px-3 py-2.5 text-[9px] leading-relaxed text-ink-muted">
+            <p className="mt-3 rounded-[11px] bg-[#f7f9fd] px-3 py-2.5 text-[9px] leading-relaxed text-ink-muted">
               Kota/kecamatan hanya keterangan alamat. Tarif mengikuti berat
               barang dan area layanan maksimal {MAX_DISTANCE_KM} km dari titik
               jemput.
