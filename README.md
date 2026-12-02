@@ -67,7 +67,7 @@ reload** (localStorage). Hapus data situs / `localStorage` untuk kembali ke data
 
 ## Navigasi
 
-Navigasi utama memakai **Shortcut Menu Grid** di Beranda: Frozen, Chilled, Lacak,
+Navigasi utama memakai **Shortcut Menu Grid** di Beranda: Frozen, Chilled, Jadwal,
 Riwayat, Alamat, Akun, Bantuan, dan Tarif & Area. Tidak ada bottom navigation;
 halaman Riwayat dan Akun memiliki tombol kembali ke Beranda. Shortcut Alamat dan
 Bantuan membuka dialog Akun terkait melalui `/akun?menu=address` dan
@@ -78,7 +78,7 @@ Bantuan membuka dialog Akun terkait melalui `/akun?menu=address` dan
 Aturan tarif mengikuti **Spesifikasi Aplikasi SDD UMKM (Draft Diskusi)**:
 
 - Rp15.000/kg.
-- Minimum 2 kg → Rp30.000 per pengiriman.
+- Minimum 1 kg → Rp15.000 per pengiriman.
 - Frozen dan Chilled memakai tarif yang sama; biaya cold chain sudah termasuk.
 - Satu area layanan 0–20 km dari titik jemput.
 - Cutoff same day 11.30 WIB; setelah cutoff, opsi **Hari ini** dinonaktifkan dan pengambilan otomatis dijadwalkan hari berikutnya.

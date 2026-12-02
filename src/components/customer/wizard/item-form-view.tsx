@@ -15,6 +15,7 @@ import {
   textareaClass,
 } from "../form-styles";
 import { PACKAGE_UNITS, SERVICE_META } from "@/lib/customer/data";
+import { MINIMUM_WEIGHT_KG } from "@/lib/customer/tariff";
 import { useOrder } from "@/providers/order-provider";
 import type { ServiceType } from "@/lib/customer/types";
 import { cn } from "@/lib/utils";
@@ -35,7 +36,7 @@ export function ItemFormView() {
     Boolean(draft.service) &&
     draft.description.trim().length >= 3 &&
     Number.isFinite(weight) &&
-    weight >= 0.5 &&
+    weight >= MINIMUM_WEIGHT_KG &&
     Number(draft.packageCount) >= 1;
 
   const meta = draft.service ? SERVICE_META[draft.service] : null;
@@ -123,7 +124,7 @@ export function ItemFormView() {
                 <input
                   type="number"
                   inputMode="decimal"
-                  min={0.5}
+                  min={MINIMUM_WEIGHT_KG}
                   step={0.5}
                   value={draft.weightKg}
                   onChange={(event) =>
@@ -139,7 +140,7 @@ export function ItemFormView() {
                 </span>
               </div>
               <p className={cn(helperClass, "mt-1")}>
-                Tarif sudah termasuk sampai 2 kg.
+                Minimum order {MINIMUM_WEIGHT_KG} kg.
               </p>
             </div>
             <div>

@@ -2,11 +2,11 @@ import type { ServiceType } from "./types";
 
 /**
  * Tarif mengikuti Spesifikasi Aplikasi SDD UMKM (Draft Diskusi):
- * Rp15.000/kg, minimum 2 kg (Rp30.000/pengiriman), jangkauan maksimal 20 km.
+ * Rp15.000/kg, minimum 1 kg (Rp15.000/pengiriman), jangkauan maksimal 20 km.
  * Frozen dan Chilled memakai tarif yang sama; biaya cold chain sudah termasuk.
  */
 export const PRICE_PER_KG = 15_000;
-export const MINIMUM_WEIGHT_KG = 2;
+export const MINIMUM_WEIGHT_KG = 1;
 export const MINIMUM_CHARGE = PRICE_PER_KG * MINIMUM_WEIGHT_KG;
 export const MAX_DISTANCE_KM = 20;
 

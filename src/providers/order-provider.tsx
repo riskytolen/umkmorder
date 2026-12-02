@@ -24,7 +24,11 @@ import {
   subscribeOrders,
   writeOrders,
 } from "@/lib/customer/order-store";
-import { MAX_DISTANCE_KM, calculateQuote } from "@/lib/customer/tariff";
+import {
+  MAX_DISTANCE_KM,
+  MINIMUM_WEIGHT_KG,
+  calculateQuote,
+} from "@/lib/customer/tariff";
 import type {
   Address,
   CustomerOrder,
@@ -105,6 +109,10 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       const weightKg = Number(draft.weightKg);
       if (!draft.service || !weightKg || weightKg <= 0) {
         toast.error("Data pesanan belum lengkap");
+        return null;
+      }
+      if (weightKg < MINIMUM_WEIGHT_KG) {
+        toast.error(`Minimum order ${MINIMUM_WEIGHT_KG} kg`);
         return null;
       }
 

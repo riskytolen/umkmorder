@@ -205,10 +205,10 @@ export function TariffView() {
 
           <div className="mt-3 flex items-start gap-2 rounded-[11px] bg-[#f7f9fd] p-2.5 text-[9px] leading-relaxed text-ink-muted">
             <Info className="mt-0.5 size-3 shrink-0" />
-            Tarif {rupiah(quote.pricePerKg)}/kg sudah termasuk sampai{" "}
-            {MINIMUM_WEIGHT_KG.toLocaleString("id-ID")} kg. Berat di bawah{" "}
-            {MINIMUM_WEIGHT_KG.toLocaleString("id-ID")} kg dihitung minimum{" "}
-            {rupiah(quote.minimumCharge)}. Frozen dan Chilled memakai tarif yang sama.
+            Minimum order {MINIMUM_WEIGHT_KG.toLocaleString("id-ID")} kg dengan tarif{" "}
+            {rupiah(quote.minimumCharge)}. Berat berikutnya dihitung sesuai berat aktual
+            sebesar {rupiah(quote.pricePerKg)}/kg. Frozen dan Chilled memakai tarif yang
+            sama.
           </div>
         </section>
 
