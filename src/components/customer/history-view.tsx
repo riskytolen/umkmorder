@@ -39,8 +39,12 @@ export function HistoryView() {
   const complaintTarget = orders.find((order) => order.status === "Selesai") ?? orders[0];
 
   return (
-    <div className="pb-2">
-      <TabHeader title="Riwayat Pesanan" subtitle="Semua pengiriman Anda" />
+    <div className="pb-5">
+      <TabHeader
+        title="Riwayat Pesanan"
+        subtitle="Semua pengiriman Anda"
+        backHref="/"
+      />
 
       <div className="no-scrollbar mt-1 flex gap-1.5 overflow-x-auto px-4 pb-1">
         {filters.map((item) => (

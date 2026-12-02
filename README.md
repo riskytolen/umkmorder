@@ -41,7 +41,7 @@ npx tsc --noEmit # TypeScript
 
 | Route                    | Isi                                                                 |
 | ------------------------ | ------------------------------------------------------------------- |
-| `/`                      | Beranda: sapaan, banner carousel, layanan, cutoff, pesanan terakhir, promo |
+| `/`                      | Beranda: banner carousel, menu cepat, cutoff, pesanan terakhir, promo |
 | `/pesan/barang`          | Wizard langkah 1: jenis barang, deskripsi, berat, kemasan, catatan   |
 | `/pesan/alamat`          | Langkah 2: alamat jemput/antar, peta & jarak, jadwal pickup          |
 | `/pesan/tarif`           | Langkah 3: rincian tarif, minimum charge, promo, total               |
@@ -54,7 +54,7 @@ npx tsc --noEmit # TypeScript
 
 ## Alur demo
 
-1. Beranda → **Pesan Sekarang** (atau pilih layanan Frozen/Chilled).
+1. Beranda → **Pesan Sekarang** (atau pilih Frozen/Chilled di **Menu Cepat**).
 2. Isi detail barang → lanjut ke alamat.
 3. Ubah alamat lewat ikon pensil bila perlu, pilih jadwal pickup.
 4. Cek tarif; coba kode promo **JAMSUMKMI0** (diskon 10%, maks. Rp10.000).
@@ -64,6 +64,14 @@ npx tsc --noEmit # TypeScript
 
 Pesanan baru langsung muncul di Beranda dan Riwayat, dan **tetap tersimpan setelah
 reload** (localStorage). Hapus data situs / `localStorage` untuk kembali ke data demo.
+
+## Navigasi
+
+Navigasi utama memakai **Shortcut Menu Grid** di Beranda: Frozen, Chilled, Lacak,
+Riwayat, Alamat, Akun, Bantuan, dan Tarif & Area. Tidak ada bottom navigation;
+halaman Riwayat dan Akun memiliki tombol kembali ke Beranda. Shortcut Alamat dan
+Bantuan membuka dialog Akun terkait melalui `/akun?menu=address` dan
+`/akun?menu=help`.
 
 ## Tarif
 
@@ -83,7 +91,7 @@ berada di `src/lib/customer/cutoff.ts`.
 Hero Beranda berupa carousel enam banner WebP di `public/banner`:
 
 - Berpindah otomatis setiap 4,5 detik dan kembali ke banner pertama.
-- Dot indicator, tombol sebelumnya/berikutnya, dan swipe kiri/kanan.
+- Dot indicator dan swipe kiri/kanan.
 - Auto-play berhenti saat hover, fokus, sentuhan, atau `prefers-reduced-motion`.
 - Gambar dioptimalkan 1200×600 WebP (sekitar 150 KB per banner) dan dirender
   dengan `next/image` agar responsif.
@@ -94,15 +102,15 @@ Hero Beranda berupa carousel enam banner WebP di `public/banner`:
 ```text
 src/
 ├─ app/
-│  ├─ (tabs)/            # Beranda, Riwayat, Akun + bottom navigation
-│  ├─ (flow)/            # Wizard, status, penilaian, komplain (tanpa bottom nav)
+│  ├─ (tabs)/            # Beranda, Riwayat, Akun + shortcut menu grid
+│  ├─ (flow)/            # Wizard, status, penilaian, komplain (header kembali)
 │  ├─ globals.css        # token warna, gradient, app frame
 │  └─ layout.tsx         # font, metadata, OrderProvider, Toaster
 ├─ components/
 │  ├─ customer/          # komponen domain + halaman
-│  │  ├─ home/           # beranda + carousel banner
+│  │  ├─ home/           # beranda, carousel banner, shortcut menu
 │  │  ├─ wizard/         # 4 langkah pemesanan
-│  │  └─ ...             # header, nav, kartu order, timeline, dll.
+│  │  └─ ...             # header, kartu order, timeline, dll.
 │  └─ ui/                # komponen shadcn/ui
 ├─ lib/customer/
 │  ├─ data.ts            # seed order, alamat, layanan, destination, driver

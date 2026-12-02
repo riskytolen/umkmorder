@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
   ChevronRight,
   FileText,
@@ -21,10 +21,49 @@ import {
 } from "@/components/ui/dialog";
 import { TabHeader } from "./headers";
 import { CUSTOMER, DROPOFF_ADDRESSES, PICKUP_ADDRESSES } from "@/lib/customer/data";
+import {
+  MAX_DISTANCE_KM,
+  MINIMUM_CHARGE,
+  MINIMUM_WEIGHT_KG,
+  PRICE_PER_KG,
+} from "@/lib/customer/tariff";
+import { rupiah } from "@/lib/customer/format";
 import { useOrder } from "@/providers/order-provider";
 import { cn } from "@/lib/utils";
 
 type MenuKey = "profile" | "address" | "payment" | "help" | "terms" | "logout";
+
+const MENU_KEYS = [
+  "profile",
+  "address",
+  "payment",
+  "help",
+  "terms",
+  "logout",
+] as const;
+
+const MENU_CHANGE_EVENT = "jams:menu-change";
+
+function isMenuKey(value: string): value is MenuKey {
+  return (MENU_KEYS as readonly string[]).includes(value);
+}
+
+function subscribeMenuParam(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  window.addEventListener(MENU_CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener(MENU_CHANGE_EVENT, onChange);
+  };
+}
+
+function getMenuParamSnapshot() {
+  return new URLSearchParams(window.location.search).get("menu") ?? "";
+}
+
+function getMenuParamServerSnapshot() {
+  return "";
+}
 
 const menuItems: Array<{
   key: MenuKey;
@@ -84,12 +123,38 @@ const titles: Record<MenuKey, string> = {
 export function AccountView() {
   const { orders } = useOrder();
   const [menu, setMenu] = useState<MenuKey | null>(null);
+  const menuParam = useSyncExternalStore(
+    subscribeMenuParam,
+    getMenuParamSnapshot,
+    getMenuParamServerSnapshot,
+  );
+  const deepLinkMenu = isMenuKey(menuParam) ? menuParam : null;
+  const activeMenu = menu ?? deepLinkMenu;
+
+  function closeMenu() {
+    setMenu(null);
+
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("menu")) return;
+
+    url.searchParams.delete("menu");
+    window.history.replaceState(
+      null,
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
+    window.dispatchEvent(new Event(MENU_CHANGE_EVENT));
+  }
 
   const completed = orders.filter((order) => order.status === "Selesai").length;
 
   return (
-    <div className="pb-2">
-      <TabHeader title="Akun" subtitle="Kelola profil dan preferensi Anda" />
+    <div className="pb-5">
+      <TabHeader
+        title="Akun"
+        subtitle="Kelola profil dan preferensi Anda"
+        backHref="/"
+      />
 
       <div className="px-4">
         <section className="brand-gradient relative overflow-hidden rounded-[18px] p-4 text-white">
@@ -174,21 +239,24 @@ export function AccountView() {
         </p>
       </div>
 
-      <Dialog open={menu !== null} onOpenChange={(open) => !open && setMenu(null)}>
+      <Dialog
+        open={activeMenu !== null}
+        onOpenChange={(open) => !open && closeMenu()}
+      >
         <DialogContent className="max-h-[86dvh] gap-0 overflow-y-auto p-0 sm:max-w-[440px]">
           <DialogHeader className="border-b border-line px-4 py-3.5">
             <DialogTitle className="text-[14px]">
-              {menu ? titles[menu] : "Akun"}
+              {activeMenu ? titles[activeMenu] : "Akun"}
             </DialogTitle>
             <DialogDescription className="text-[10px] text-ink-muted">
-              {menu === "logout"
+              {activeMenu === "logout"
                 ? "Anda dapat masuk kembali kapan saja."
                 : "Data ini tersimpan pada profil customer demo."}
             </DialogDescription>
           </DialogHeader>
 
           <div className="px-4 py-4">
-            {menu === "profile" ? (
+            {activeMenu === "profile" ? (
               <div className="grid gap-3">
                 <div>
                   <span className="field-label">Nama pemilik</span>
@@ -228,7 +296,7 @@ export function AccountView() {
               </div>
             ) : null}
 
-            {menu === "address" ? (
+            {activeMenu === "address" ? (
               <div className="space-y-2.5">
                 {[...PICKUP_ADDRESSES, ...DROPOFF_ADDRESSES].map((address, index) => (
                   <div
@@ -253,7 +321,7 @@ export function AccountView() {
               </div>
             ) : null}
 
-            {menu === "payment" ? (
+            {activeMenu === "payment" ? (
               <div className="space-y-2.5">
                 <div className="rounded-[12px] border border-brand/25 bg-brand-mist p-3">
                   <b className="text-[11px] font-semibold">Transfer Bank BCA</b>
@@ -279,7 +347,7 @@ export function AccountView() {
               </div>
             ) : null}
 
-            {menu === "help" ? (
+            {activeMenu === "help" ? (
               <div className="space-y-3">
                 <a
                   href="https://wa.me/6281290001122?text=Halo%20JAMS%20Logistics%2C%20saya%20butuh%20bantuan."
@@ -297,7 +365,7 @@ export function AccountView() {
                 {[
                   {
                     q: "Bagaimana cara menghitung tarif?",
-                    a: "Tarif dihitung dari berat dan area tujuan. Minimum charge Rp50.000 untuk berat di bawah 12,5 kg.",
+                    a: `Tarif ${rupiah(PRICE_PER_KG)}/kg dengan minimum ${MINIMUM_WEIGHT_KG} kg (${rupiah(MINIMUM_CHARGE)}). Satu area layanan 0–${MAX_DISTANCE_KM} km; cold chain sudah termasuk.`,
                   },
                   {
                     q: "Apakah barang frozen dijamin beku?",
@@ -316,12 +384,12 @@ export function AccountView() {
               </div>
             ) : null}
 
-            {menu === "terms" ? (
+            {activeMenu === "terms" ? (
               <div className="space-y-2.5 text-[9.5px] leading-relaxed text-ink-muted">
                 <p>
                   <b className="text-[10.5px] text-ink">1. Layanan.</b> JAMS Logistics
                   menyediakan pengiriman same day delivery untuk produk frozen dan
-                  chilled di area Jabodetabek.
+                  chilled di area layanan maksimal 20 km dari titik jemput.
                 </p>
                 <p>
                   <b className="text-[10.5px] text-ink">2. Cold chain.</b> Produk frozen
@@ -343,7 +411,7 @@ export function AccountView() {
               </div>
             ) : null}
 
-            {menu === "logout" ? (
+            {activeMenu === "logout" ? (
               <div>
                 <p className="text-[10.5px] leading-relaxed text-ink-muted">
                   Anda akan keluar dari akun <b>{CUSTOMER.business}</b>. Pesanan yang
@@ -352,7 +420,7 @@ export function AccountView() {
                 <div className="mt-4 flex gap-2">
                   <button
                     type="button"
-                    onClick={() => setMenu(null)}
+                    onClick={closeMenu}
                     className="h-10 flex-1 rounded-[11px] border border-line-strong bg-white text-[11px] font-semibold text-ink-soft"
                   >
                     Batal
@@ -360,7 +428,7 @@ export function AccountView() {
                   <button
                     type="button"
                     onClick={() => {
-                      setMenu(null);
+                      closeMenu();
                       toast.success("Anda telah keluar (demo)");
                     }}
                     className="h-10 flex-1 rounded-[11px] bg-danger text-[11px] font-bold text-white"

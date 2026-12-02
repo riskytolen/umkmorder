@@ -9,13 +9,11 @@ import {
   Check,
   Clock3,
   Info,
-  ShieldCheck,
-  Snowflake,
-  Thermometer,
   Zap,
 } from "lucide-react";
 import { Brand } from "@/components/customer/brand";
 import { BannerCarousel } from "@/components/customer/home/banner-carousel";
+import { ShortcutMenuGrid } from "@/components/customer/home/shortcut-menu-grid";
 import { OrderCard } from "@/components/customer/order-card";
 import { SectionHeading } from "@/components/customer/headers";
 import {
@@ -29,33 +27,6 @@ import { CUTOFF_LABEL } from "@/lib/customer/data";
 import { isActiveOrder } from "@/lib/customer/status";
 import { useOrder } from "@/providers/order-provider";
 import type { ServiceType } from "@/lib/customer/types";
-
-const quickServices = [
-  {
-    label: "Frozen",
-    icon: Snowflake,
-    tile: "bg-info-soft text-info",
-    service: "Frozen" as ServiceType,
-  },
-  {
-    label: "Chilled",
-    icon: Thermometer,
-    tile: "bg-brand-soft text-brand-deep",
-    service: "Chilled" as ServiceType,
-  },
-  {
-    label: "Same Day",
-    icon: Zap,
-    tile: "bg-warn-soft text-[#c28a1c]",
-    service: null,
-  },
-  {
-    label: "Aman",
-    icon: ShieldCheck,
-    tile: "bg-[#eef7f3] text-[#3f8f78]",
-    service: null,
-  },
-];
 
 const notifications = [
   {
@@ -93,7 +64,7 @@ export function HomeView() {
   }
 
   return (
-    <div className="pb-2">
+    <div className="pb-5">
       <header className="flex items-center justify-between px-4 pt-4 pb-2">
         <Brand />
         <button
@@ -139,25 +110,8 @@ export function HomeView() {
         )}
       </div>
 
-      <div className="mt-3 grid grid-cols-4 gap-2 px-4">
-        {quickServices.map((item) => {
-          const Icon = item.icon;
-          return (
-            <button
-              key={item.label}
-              type="button"
-              onClick={() => startOrder(item.service)}
-              className="flex h-full flex-col items-center gap-1.5 rounded-[14px] border border-line/70 bg-white px-1 py-2.5 transition-transform active:scale-[0.97]"
-            >
-              <span className={`grid size-9 place-items-center rounded-full ${item.tile}`}>
-                <Icon className="size-[18px]" strokeWidth={1.9} />
-              </span>
-              <span className="text-center text-[9px] leading-tight font-semibold text-ink-soft">
-                {item.label}
-              </span>
-            </button>
-          );
-        })}
+      <div className="mt-3 px-4">
+        <ShortcutMenuGrid activeOrderId={active?.id} onStartOrder={startOrder} />
       </div>
 
       <div className="mt-3 px-4">

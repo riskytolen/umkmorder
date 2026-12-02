@@ -47,20 +47,38 @@ export function TabHeader({
   title,
   subtitle,
   action,
+  backHref,
 }: {
   title: string;
   subtitle?: string;
   action?: ReactNode;
+  backHref?: string;
 }) {
   return (
-    <header className="flex items-start justify-between gap-3 px-4 pt-4 pb-2">
-      <div className="min-w-0">
-        <h1 className="text-[20px] leading-tight font-extrabold tracking-[-0.6px]">
-          {title}
-        </h1>
-        {subtitle ? (
-          <p className="mt-1 text-[11px] text-ink-muted">{subtitle}</p>
+    <header
+      className={cn(
+        "flex items-start justify-between gap-3 px-4 pt-4 pb-2",
+        backHref && "sticky top-0 z-30 items-center bg-canvas/92 backdrop-blur-md",
+      )}
+    >
+      <div className="flex min-w-0 flex-1 items-center gap-2.5">
+        {backHref ? (
+          <Link
+            href={backHref}
+            aria-label="Kembali"
+            className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-white text-ink-soft transition-colors active:bg-brand-soft"
+          >
+            <ArrowLeft className="size-[18px]" strokeWidth={2} />
+          </Link>
         ) : null}
+        <div className="min-w-0">
+          <h1 className="truncate text-[20px] leading-tight font-extrabold tracking-[-0.6px]">
+            {title}
+          </h1>
+          {subtitle ? (
+            <p className="mt-1 truncate text-[11px] text-ink-muted">{subtitle}</p>
+          ) : null}
+        </div>
       </div>
       {action}
     </header>
